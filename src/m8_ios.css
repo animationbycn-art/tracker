@@ -36,3 +36,8 @@
  .md{border-radius:34px 34px 0 0}
  .hd{padding-right:0}
 }
+
+/* iOS Safari zooms into inputs under 16px on focus */
+@media(max-width:700px){.gfn input,.gwin input{font-size:16px}}
+/* Safari/WebKit on Mac shows number spinners; match the iOS look */
+input[type=number]{-moz-appearance:textfield}input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
