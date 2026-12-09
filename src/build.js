@@ -10,6 +10,8 @@ rep("ac:['writing','math','physics','chem'].reduce((a,k)=>a+(by[k]||0),0)}}","ac
 rep("return`<div class=hd><div class=row><button class=b data-a=back>‹</button><div class=ic>${s.icon}</div>","return`<div class=hd><div class=row><button class=b data-a=back>‹</button><div class=ic>${s.icon}</div>");
 rep("${(s.links||[]).length?`<div class=card><h3>Linked resources</h3>","${s.id=='math'?`<div class=card data-a=nav data-id=math style=\"cursor:pointer\"><div class=row><div><h3 style=\"margin:0 0 4px\">Pre-Calculus 12 (BC) practice centre</h3><div class=mu>${(S.mth?.att||[]).length} questions answered · randomized problems, graph lab, formula book and mistake notebook</div></div><span class=sp></span><span class=b>Open ›</span></div></div>`:''}${(s.links||[]).length?`<div class=card><h3>Linked resources</h3>");
 rep("</style>","\n"+rd('m6_ui.css')+"\n"+rd('m8_ios.css')+"\n"+rd('m8b_glass.css')+"\n</style>");
+rep('<div class=card><h3>Data</h3><p class=mu>Stored locally in this browser.</p><div class=row><button class=b data-a=bk>Backup / restore</button>','<div class=card><h3>Data</h3><p class=mu>Stored only on this device. Export a backup now and then, and before switching devices or browsers.</p><div class=row style="flex-wrap:wrap"><button class="b p" data-a=bkx>Export backup</button><button class=b data-a=bki>Restore backup</button>${localStorage.getItem(\'sdos1_undo\')?\'<button class=b data-a=bku>Undo last restore</button>\':\'\'}<button class=b data-a=bk>Copy / paste</button>');
+rep('Reset all data</button></div></div>`}','Reset all data</button></div><p class=mu style="margin:12px 0 0">Tracker v${APP_VERSION}</p></div>`}');
 const all=(a,c)=>{if(!h.includes(a))throw Error('missing: '+a.slice(0,70));h=h.split(a).join(c)};
 all('class="card wd wz-${w.z}"','class="card wd wz-${w.z} wt-${w.t}"');
 all('<h2>My Skills</h2>','<h2>Skills</h2>');
@@ -18,7 +20,10 @@ all('<button class=b data-a=mvu data-id=${s.id}>\\u2190</button><button class=b 
 all("document.title='Progress'","document.title='Skills Tracker'");
 const strip=s=>s.replace("if(typeof module!='undefined')module.exports=M;","");
 const js=['m1_core.js','m2_gen1.js','m3_gen2.js','m4_gen3.js','m4b_new.js','m5_logic.js'].map(f=>strip(rd(f))).join('\n');
-const block="(function(){\n"+js+"\nconst {mt,qh,parse,ev,a2t,grade,pInt,pSet}=M;\n"+['m7_ui1.js',...fs.readdirSync(D).filter(f=>/^mp_.*\.js$/.test(f)).sort((a,b)=>a=='mp_core.js'?-1:b=='mp_core.js'?1:a.localeCompare(b)),...fs.readdirSync(D).filter(f=>/^ml_.*\.js$/.test(f)).sort(),'m7_ui2.js','m7_ui3.js','m7_ui4.js','m9_shell.js'].map(rd).join('\n')+"\nuseSub('math');\n})();\n";
+const block="(function(){\n"+js+"\nconst {mt,qh,parse,ev,a2t,grade,pInt,pSet}=M;\n"+['m7_ui1.js',...fs.readdirSync(D).filter(f=>/^mp_.*\.js$/.test(f)).sort((a,b)=>a=='mp_core.js'?-1:b=='mp_core.js'?1:a.localeCompare(b)),...fs.readdirSync(D).filter(f=>/^ml_.*\.js$/.test(f)).sort(),'m7_ui2.js','m7_ui3.js','m7_ui4.js','m9_shell.js','m10_backup.js'].map(rd).join('\n')+"\nuseSub('math');\n})();\n";
+const crypto=require('crypto');const HASH=crypto.createHash('sha1').update(fs.readdirSync(D).filter(f=>/\.(js|css|html)$/.test(f)&&!f.startsWith('built')).sort().map(rd).join('')).digest('hex').slice(0,8);
+const VERSION=require('../package.json').version+'-'+HASH;
+rep('<script>','<script>\nconst APP_VERSION='+JSON.stringify(VERSION)+';');
 const i=h.lastIndexOf("\nR();");if(i<0)throw Error('no R()');h=h.slice(0,i)+"\n"+block+h.slice(i);
 fs.writeFileSync(OUT,h);fs.writeFileSync(D+'built.html',h);
 // syntax check script

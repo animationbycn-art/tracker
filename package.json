@@ -6,7 +6,8 @@
     "build": "node src/build.js && node --check src/built_script.js",
     "test:gen": "N=15 node tests/test.js src/m1_core.js src/m2_gen1.js src/m3_gen2.js src/m4_gen3.js src/m4b_new.js src/m5_logic.js",
     "test:phy": "N=40 node tests/testp.js src/m1_core.js src/m2_gen1.js src/m3_gen2.js src/m4_gen3.js src/m4b_new.js src/m5_logic.js src/stub.js src/mp_core.js src/mp_u1.js src/mp_u2.js src/mp_u3.js src/mp_u4.js src/mp_u5.js",
-    "test:browser": "node tests/pwp.js"
+    "test:browser": "node tests/pwp.js && node tests/backup.js",
+    "test": "npm run -s test:gen && npm run -s test:phy && npm run -s test:browser"
   },
   "devDependencies": {
     "playwright": "^1.65.2"

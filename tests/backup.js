@@ -1,0 +1,23 @@
+// Export → clear → restore → identical data; bad file rejected; undo works.
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
+const URL='file://'+path.resolve(__dirname,'../src/built.html');const OUT=path.resolve(__dirname,'out');fs.mkdirSync(OUT,{recursive:true});
+(async()=>{const b=await chromium.launch();const c=await b.newContext({acceptDownloads:true});const p=await c.newPage();const errs=[];
+p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());
+const fail=m=>{console.log('FAIL',m);process.exitCode=1};
+await p.goto(URL);await p.evaluate(()=>{S.skills[0].name='Backup Test Skill';S.cfg.weekly=7;R();__mx.go('set',{})});
+const before=await p.evaluate(()=>localStorage.getItem('sdos1'));
+const [dl]=await Promise.all([p.waitForEvent('download'),p.click('[data-a=bkx]')]);
+const name=dl.suggestedFilename(),file=path.join(OUT,name);await dl.saveAs(file);
+if(!/^skills-tracker-backup-\d{4}-\d\d-\d\d\.json$/.test(name))fail('filename '+name);
+const j=JSON.parse(fs.readFileSync(file,'utf8'));if(j.app!='tracker'||!j.version||!j.exportedAt)fail('envelope');
+await p.evaluate(()=>{localStorage.clear();S=DEF();save()});await p.reload();
+if(await p.evaluate(()=>S.skills.some(s=>s.name=='Backup Test Skill')))fail('storage not cleared');
+const bad=path.join(OUT,'bad.json');fs.writeFileSync(bad,'{"hello":1}');await p.setInputFiles('#bkin',bad);await p.waitForTimeout(200);
+if(await p.evaluate(()=>S.skills.some(s=>s.name=='Backup Test Skill')))fail('bad file accepted');
+await p.setInputFiles('#bkin',file);await p.waitForTimeout(300);
+const after=await p.evaluate(()=>localStorage.getItem('sdos1'));
+if(after!==before)fail('restored data differs');else console.log('restore: identical');
+await p.reload();if(!await p.$('[data-a=bku]'))await p.evaluate(()=>__mx.go('set',{}));
+await p.click('[data-a=bku]');await p.waitForTimeout(200);
+if(await p.evaluate(()=>S.skills.some(s=>s.name=='Backup Test Skill')))fail('undo did not revert');else console.log('undo: ok');
+if(errs.length)fail(errs.join('; '));console.log(process.exitCode?'backup: FAILED':'backup: PASS');await b.close()})();
