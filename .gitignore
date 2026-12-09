@@ -1,0 +1,9 @@
+node_modules/
+dist/
+src/built.html
+src/built_script.js
+*.png
+!icons/*.png
+shots/
+tests/out/
+.DS_Store

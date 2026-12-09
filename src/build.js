@@ -1,0 +1,25 @@
+const fs=require('fs');const D=__dirname+'/';const OUT=__dirname+'/../index.html';
+let h=fs.readFileSync(D+'index.base.html','utf8');
+const rep=(a,b)=>{if(!h.includes(a))throw Error('missing: '+a.slice(0,70));h=h.replace(a,()=>b)};
+const rd=f=>fs.readFileSync(D+f,'utf8');
+rep("['prac','','Practice'],...NAV.slice(3)]","['prac','','Practice'],['math','','Mathematics'],['phys','','Physics'],...NAV.slice(3)]");
+rep("ICO.proj=ico(","ICO.math=ico('<path d=\"M18 6H6l6 6-6 6h12\"/>');ICO.phys=ico('<circle cx=\"12\" cy=\"12\" r=\"2\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9\" ry=\"4\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9\" ry=\"4\" transform=\"rotate(60 12 12)\"/><ellipse cx=\"12\" cy=\"12\" rx=\"9\" ry=\"4\" transform=\"rotate(120 12 12)\"/>');ICO.proj=ico(");
+rep("['goals','proj','rew','set'].map(id=>NAV2.find","['math','phys','goals','proj','rew','set'].map(id=>NAV2.find");
+rep("Math.floor(streaks().best/7)*S.cfg.streakXp)","Math.floor(streaks().best/7)*S.cfg.streakXp+(typeof mxp=='function'?mxp():0))");
+rep("ac:['writing','math','physics','chem'].reduce((a,k)=>a+(by[k]||0),0)}}","ac:['writing','math','physics','chem'].reduce((a,k)=>a+(by[k]||0),0),...(typeof mstat=='function'?mstat():{})}}");
+rep("return`<div class=hd><div class=row><button class=b data-a=back>‹</button><div class=ic>${s.icon}</div>","return`<div class=hd><div class=row><button class=b data-a=back>‹</button><div class=ic>${s.icon}</div>");
+rep("${(s.links||[]).length?`<div class=card><h3>Linked resources</h3>","${s.id=='math'?`<div class=card data-a=nav data-id=math style=\"cursor:pointer\"><div class=row><div><h3 style=\"margin:0 0 4px\">Pre-Calculus 12 (BC) practice centre</h3><div class=mu>${(S.mth?.att||[]).length} questions answered · randomized problems, graph lab, formula book and mistake notebook</div></div><span class=sp></span><span class=b>Open ›</span></div></div>`:''}${(s.links||[]).length?`<div class=card><h3>Linked resources</h3>");
+rep("</style>","\n"+rd('m6_ui.css')+"\n"+rd('m8_ios.css')+"\n"+rd('m8b_glass.css')+"\n</style>");
+const all=(a,c)=>{if(!h.includes(a))throw Error('missing: '+a.slice(0,70));h=h.split(a).join(c)};
+all('class="card wd wz-${w.z}"','class="card wd wz-${w.z} wt-${w.t}"');
+all('<h2>My Skills</h2>','<h2>Skills</h2>');
+all('New skill</button></div><div class=sg>','New skill</button></div>${studyRows()}<div class=sg>');
+all('<button class=b data-a=mvu data-id=${s.id}>\\u2190</button><button class=b data-a=mvd data-id=${s.id}>\\u2192</button>','${skMove(s.id)}');
+all("document.title='Progress'","document.title='Skills Tracker'");
+const strip=s=>s.replace("if(typeof module!='undefined')module.exports=M;","");
+const js=['m1_core.js','m2_gen1.js','m3_gen2.js','m4_gen3.js','m4b_new.js','m5_logic.js'].map(f=>strip(rd(f))).join('\n');
+const block="(function(){\n"+js+"\nconst {mt,qh,parse,ev,a2t,grade,pInt,pSet}=M;\n"+['m7_ui1.js',...fs.readdirSync(D).filter(f=>/^mp_.*\.js$/.test(f)).sort((a,b)=>a=='mp_core.js'?-1:b=='mp_core.js'?1:a.localeCompare(b)),...fs.readdirSync(D).filter(f=>/^ml_.*\.js$/.test(f)).sort(),'m7_ui2.js','m7_ui3.js','m7_ui4.js','m9_shell.js'].map(rd).join('\n')+"\nuseSub('math');\n})();\n";
+const i=h.lastIndexOf("\nR();");if(i<0)throw Error('no R()');h=h.slice(0,i)+"\n"+block+h.slice(i);
+fs.writeFileSync(OUT,h);fs.writeFileSync(D+'built.html',h);
+// syntax check script
+const m=h.match(/<script>([\s\S]*)<\/script>/);fs.writeFileSync(D+'built_script.js',m[1]);console.log('ok',h.length);

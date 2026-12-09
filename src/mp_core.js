@@ -1,0 +1,30 @@
+/* ===================== PHYSICS: helpers, chapters, registry ===================== */
+const PH={G:{},CH:[],FM:[],FMI:{}};SUBS.phy=PH;
+const phReg=fn=>{const g0=G;G=PH.G;try{fn()}finally{G=g0}};
+const GR=9.8,GG=6.67e-11,ME=5.98e24,RE=6.38e6,MSUN=1.99e30,CL=3.00e8,QE=1.60e-19,KC=8.99e9,HP=6.63e-34;
+const phSF=(x,n=3)=>+Number(x).toPrecision(n);
+const phFmt=(v,n=3)=>{if(v===0)return'0';const a=Math.abs(v);if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=+(v/Math.pow(10,e)).toPrecision(n);if(Math.abs(m)>=10)return +(m/10).toPrecision(n)+'e'+(e+1);return m+'e'+e}return String(+v.toPrecision(n))};
+const phTex=(v,n=3)=>{const s=phFmt(v,n),m=s.match(/^(-?[\d.]+)e(-?\d+)$/);return m?`${m[1]}\\times 10^{${m[2]}}`:s};
+const phU=u=>u?'\\text{'+u.replace(/\^(-?\d+)/g,'}^{$1}\\text{')+'}':'';
+const phV=(v,u,n=3)=>`$${phTex(v,n)}\\ ${phU(u)}$`;
+const phR=(r,lo,hi,d=1)=>+(lo+r()*(hi-lo)).toFixed(d);
+const phD=(r,a)=>r.p(a);
+const phQ=o=>Q({df:o.df,p:o.p,parts:o.parts.map(x=>({ty:'qty',a:{v:phSF(x.v,6),u:x.u,tol:x.tol,abs:x.abs,wr:x.wr},ex:phFmt(x.v,4)+(x.u?' '+x.u:''),l:x.l})),h:o.h||[],st:o.st||[],f:o.f||[],mk:o.mk});
+const phShuf=(r,a)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=r.i(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+/* conceptual multiple-choice banks: items = [question, correct, wrong1, wrong2, wrong3, explanation] */
+const phBank=(id,ch,name,desc,items,f)=>phReg(()=>reg(id,ch,name,desc,(r,df)=>{const it=items[r.i(0,items.length-1)];const o=phShuf(r,[0,1,2,3].map(i=>it[1+i]));const ans=o.indexOf(it[1]);return Q({ty:'mc',df:Math.max(df,0),p:it[0],opts:o,ex:ans,a:{v:ans,why:o.map((x,i)=>i==ans?it[5]:'Not correct. '+(it[6]||'Re-read the question and test this choice against the physics.'))},h:['Eliminate any choice that contradicts a basic law or definition.','Think about which quantities are involved and how they are related.'],st:['Correct answer: '+it[1]+'. '+it[5]],f:f||[]})}));
+const phChap=(n,s,ic)=>PH.CH.push({n,s,ic});
+const phFM=(ch,a)=>a.forEach(z=>{const o={id:z[0],ch,t:z[1],x:z[2],n:z[3]};PH.FM.push(o);PH.FMI[o.id]=o});
+phChap('Kinematics','Speed, velocity and acceleration in one and two dimensions, free fall, projectiles, relative velocity','v');
+phChap('Dynamics','Forces and free-body diagrams, Newton’s laws, friction, inclines, equilibrium, frames of reference','F');
+phChap('Circular motion','Uniform circular motion, centripetal force, universal gravitation, satellites','⟳');
+phChap('Work and energy','Work, kinetic and potential energy, conservation of energy, springs and simple harmonic motion','J');
+phChap('Momentum and collisions','Impulse, conservation of momentum, elastic and inelastic collisions in one and two dimensions','p');
+phChap('Gravitation and celestial mechanics','Gravitational fields, orbits, Kepler’s laws, gravitational potential energy','g');
+phChap('Electric charges and electric fields','Charge, Coulomb’s law, electric fields, electric potential, charged particles in fields','q');
+phChap('Magnetic fields and electromagnetism','Magnetic force on charges and conductors, Ampère’s law, electromagnetic induction','B');
+phChap('Waves and light','Wave behaviour in two dimensions, interference, Young’s double-slit experiment, colour','λ');
+phChap('Wave effects of light','Polarization, single-slit diffraction, gratings, thin films, electromagnetic waves','∿');
+phChap('Special relativity','Frames of reference, time dilation, length contraction, relativistic momentum, mass and energy','c');
+phChap('Waves, photons and matter','Quantum theory, photoelectric effect, matter waves, Bohr model, spectra','h');
+phChap('Radioactivity and particles','Radioactive decay, half-life, nuclear reactions, particle interactions and the Standard Model','☢');

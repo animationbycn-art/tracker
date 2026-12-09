@@ -1,0 +1,11 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
+const c=await b.newContext({viewport:{width:390,height:844},colorScheme:'dark'});const p=await c.newPage();const e=[];p.on('pageerror',x=>e.push(x.message));p.on('console',m=>{if(m.type()=='error')e.push(m.text())});
+await p.goto('file://'+require('path').resolve(__dirname,'../src/built.html')+'');await p.waitForTimeout(400);
+await p.click('#tlb [data-a=more]');await p.waitForTimeout(500);await p.screenshot({path:'shots/x-profile.png'});
+await p.click('#ov [data-id=phys]');await p.waitForTimeout(300);console.log('page after profile tap:',await p.evaluate(()=>V.page));
+await p.click('#tabs [data-id=dash]');await p.waitForTimeout(200);
+await p.click('#tlb [data-a=log]');await p.waitForTimeout(500);await p.screenshot({path:'shots/x-log.png'});
+await p.evaluate(()=>{close();S.timer={sk:S.skills[0].id,st:Date.now()-65000,bs:0};R()});await p.waitForTimeout(400);await p.screenshot({path:'shots/x-timer.png'});
+await p.evaluate(()=>{S.timer=null;R()});
+await p.click('#tabs [data-id=ana]');await p.waitForTimeout(300);await p.screenshot({path:'shots/x-ana.png'});
+console.log('errors',e);await b.close()})();
