@@ -1,6 +1,6 @@
 # Using Tracker
 
-Live app: `https://YOUR-GITHUB-USERNAME.github.io/tracker/`
+Live app: `https://animationbycn-art.github.io/tracker/`
 
 ## Your data lives on each device, separately
 Your progress is saved only in the browser you use. Each of these keeps its **own separate copy**:
