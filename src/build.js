@@ -20,7 +20,7 @@ all('<button class=b data-a=mvu data-id=${s.id}>\\u2190</button><button class=b 
 all("document.title='Progress'","document.title='Skills Tracker'");
 const strip=s=>s.replace("if(typeof module!='undefined')module.exports=M;","");
 const js=['m1_core.js','m2_gen1.js','m3_gen2.js','m4_gen3.js','m4b_new.js','m5_logic.js'].map(f=>strip(rd(f))).join('\n');
-const block="(function(){\n"+js+"\nconst {mt,qh,parse,ev,a2t,grade,pInt,pSet}=M;\n"+['m7_ui1.js',...fs.readdirSync(D).filter(f=>/^mp_.*\.js$/.test(f)).sort((a,b)=>a=='mp_core.js'?-1:b=='mp_core.js'?1:a.localeCompare(b)),...fs.readdirSync(D).filter(f=>/^ml_.*\.js$/.test(f)).sort(),'m7_ui2.js','m7_ui3.js','m7_ui4.js','m9_shell.js','m10_backup.js'].map(rd).join('\n')+"\nuseSub('math');\n})();\n";
+const block="(function(){\n"+js+"\nconst {mt,qh,parse,ev,a2t,grade,pInt,pSet}=M;\n"+['m7_ui1.js',...fs.readdirSync(D).filter(f=>/^mp_.*\.js$/.test(f)).sort((a,b)=>a=='mp_core.js'?-1:b=='mp_core.js'?1:a.localeCompare(b)),...fs.readdirSync(D).filter(f=>/^ml_.*\.js$/.test(f)).sort(),'m7_ui2.js','m7_ui3.js','m7_ui4.js','m9_shell.js','m10_backup.js','m11_coach.js'].map(rd).join('\n')+"\nuseSub('math');\n})();\n";
 const crypto=require('crypto');const HASH=crypto.createHash('sha1').update(fs.readdirSync(D).filter(f=>/\.(js|css|html)$/.test(f)&&!f.startsWith('built')).sort().map(rd).join('')).digest('hex').slice(0,8);
 const VERSION=require('../package.json').version+'-'+HASH;
 rep('<script>','<script>\nconst APP_VERSION='+JSON.stringify(VERSION)+';');

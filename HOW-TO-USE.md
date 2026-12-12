@@ -18,6 +18,11 @@ To move your progress from one to another, use **Settings → Data → Export ba
 4. Open **Tracker** from the new Home Screen icon. Go to **Settings → Data → Restore backup** and pick the file. If anything looks wrong, tap **Undo last restore**.
 5. Offline check: turn on **Airplane Mode**, swipe the app closed, then open it again. It should load with your data.
 
+## Study tools
+- **Check-up** (on any chapter page): one question per skill, then it tells you where to start.
+- **Skill map** (Mathematics or Physics → Overview): pick a goal and see what it builds on.
+- **Copy for AI tutor** (while practising): copies the question and your work to paste into any AI chat. Using it before you answer counts as a hint. AI can be wrong, so trust the app's answer over the chat.
+
 ## Good habits
 - Export a backup every week or two, and keep it in Files or iCloud Drive.
 - Your version number is at the bottom of the Settings → Data card.

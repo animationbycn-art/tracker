@@ -15,9 +15,12 @@ Single-file HTML app (no framework, no dependencies) for tracking learning hours
 - `ml_m1-3.js` (maths) and `ml_u1-5.js` (physics) – lessons. Block markup: `h| p| k| f| x|title|problem|step;;step w| i| c|q|a l|a;;b`. Inside these single-quoted strings use ’ not a straight apostrophe, and double backslashes for LaTeX.
 - `m8_ios.css`, `m8b_glass.css`, `m9_shell.js` – iOS 26 shell: 3-tab bar, glass toolbar, sidebar, wallpaper, glass cards, colour widgets.
 
+- `m10_backup.js` – file backup/restore/undo. `m11_coach.js` – skill map (`PRE` prerequisite lists), chapter check-ups, "Copy for AI tutor". New skills need a `PRE` entry if they build on others.
+
 ## Tests (run from repo root, Playwright + Chromium needed for browser tests)
 - Maths generators: `N=15 node tests/test.js src/m1_core.js src/m2_gen1.js src/m3_gen2.js src/m4_gen3.js src/m4b_new.js src/m5_logic.js`
 - Physics generators: `N=40 node tests/testp.js` with the same files plus `src/stub.js src/mp_core.js src/mp_u1.js … src/mp_u5.js` ("WRONG ACCEPTED" on zero-value or angle cases is a known harmless artifact).
+- Everything at once: `npm test` (this gates the GitHub Pages deploy, which runs on every push to main).
 - Browser checks: `node tests/pwp.js` (every exemplar question grades correctly, no console errors); `node tests/shots*.js` for screenshots.
 
 ## Rules
